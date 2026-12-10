@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multipara-telemetry-framework"
+version = "0.1.0"
+description = "SIMULATED engineering prototype: multiparameter patient-monitor telemetry, analytics and bedside dashboard. Not a medical device."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "paho-mqtt>=2.0",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.37", "pandas>=2.0"]
+report = ["reportlab>=4.0"]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.4"]
+all = ["multipara-telemetry-framework[dashboard,report,dev]"]
+
+[project.scripts]
+multipara-sim = "multipara.edge_simulator.cli:main"
+multipara-demo = "multipara.demo:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["regulatory_and_testing/tests"]
+addopts = "-q"
+markers = [
+    "requires_paho: test needs the paho-mqtt package",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
