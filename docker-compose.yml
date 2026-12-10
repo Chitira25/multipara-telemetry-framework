@@ -1,0 +1,22 @@
+# SIMULATED / NON-CLINICAL PROTOTYPE.
+#   docker compose up -d mosquitto          # broker only (use with `make dashboard` locally)
+#   docker compose --profile app up --build # broker + dashboard container
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  dashboard:
+    profiles: ["app"]
+    build: .
+    depends_on:
+      - mosquitto
+    environment:
+      TRANSPORT_BACKEND: mqtt
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+    ports:
+      - "8501:8501"
