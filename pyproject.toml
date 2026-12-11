@@ -19,7 +19,10 @@ dependencies = [
 dashboard = ["streamlit>=1.37", "pandas>=2.0"]
 report = ["reportlab>=4.0"]
 dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.4"]
-all = ["multipara-telemetry-framework[dashboard,report,dev]"]
+all = [
+    "streamlit>=1.37", "pandas>=2.0", "reportlab>=4.0",
+    "pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.4",
+]
 
 [project.scripts]
 multipara-sim = "multipara.edge_simulator.cli:main"
@@ -42,8 +45,10 @@ target-version = "py310"
 src = ["src"]
 
 [tool.ruff.lint]
+# Correctness-focused rules only (pyflakes + pycodestyle errors). Style rules such as
+# line length (E501) and import sorting are intentionally not enforced.
 select = ["E", "F"]
 ignore = ["E501"]
 
 [tool.ruff.lint.per-file-ignores]
-"src/multipara/ui_dashboard/app.py" = ["E402"]
+"src/multipara/ui_dashboard/app.py" = ["E402"]  # sys.path bootstrap precedes imports
