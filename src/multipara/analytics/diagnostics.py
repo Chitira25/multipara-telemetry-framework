@@ -89,7 +89,6 @@ class FeatureBasedRhythmAnalyzer(DiagnosticAnalyzer):
         m = window.metrics
         if m.hr_bpm is None or m.ecg_sqi < self.min_sqi:
             return None
-        rr = np.diff(window.r_peaks) / window.ecg_fs
         # Wide-complex proxy: width of the QRS at half amplitude, averaged over beats.
         widths = [_qrs_width_ms(window.ecg_clean, int(p), window.ecg_fs) for p in window.r_peaks[1:-1]]
         qrs_ms = float(np.median(widths)) if widths else float("nan")
