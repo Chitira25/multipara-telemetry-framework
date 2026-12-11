@@ -1,0 +1,6 @@
+numpy>=1.24
+scipy>=1.10
+paho-mqtt>=2.0
+streamlit>=1.37
+pandas>=2.0
+reportlab>=4.0
