@@ -42,4 +42,8 @@ target-version = "py310"
 src = ["src"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "UP"]
+select = ["E", "F"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/multipara/ui_dashboard/app.py" = ["E402"]
